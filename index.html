@@ -160,7 +160,7 @@
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
   .btn svg { width: 19px; height: 16px; flex: none; transition: transform 0.25s var(--expo); }
-  .btn-red { background: var(--red); color: #fff; }
+  .btn-red, .navlinks a.btn-red { background: var(--red); color: #fff; }
   .btn-line { color: var(--text); border: 1px solid var(--line-strong); }
   .btn-sm { min-width: 0; padding: 10px 14px; font-size: 0.92rem; gap: 10px; }
   .btn-sm svg { width: 15px; height: 13px; }
@@ -720,6 +720,7 @@
   html.intro .logo,
   html.intro .navlinks li,
   html.intro .nav-toggle,
+  html.intro .theme-switch,
   html.intro .hero-role,
   html.intro .hero-blurb,
   html.intro .stat,
@@ -1187,7 +1188,7 @@
   .gd-spark { width: 100%; height: 22px; }
   .gd-spark polyline { fill: none; stroke: #FF3B3C; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
   .gd-v { color: var(--text); text-align: right; }
-  .gd-note { margin-top: 6px; font-size: 0.64rem; opacity: 0.75; }
+  .gd-note { margin-top: 6px; font-size: 0.64rem; }
 
   /* DevOps infinity logo in the company tile */
   .devops-loop { width: 42px; height: 42px; overflow: visible; }
@@ -1247,7 +1248,7 @@
   /* ---- Buttons: glass pills; primary is red-tinted glass ---- */
   .btn { border-radius: 999px; }
   .btn-red {
-    background: linear-gradient(180deg, rgba(255, 96, 96, 0.92), rgba(200, 27, 28, 0.86));
+    background: linear-gradient(180deg, rgba(217, 48, 48, 0.97), rgba(176, 22, 23, 0.95));
     -webkit-backdrop-filter: blur(10px) saturate(180%);
     backdrop-filter: blur(10px) saturate(180%);
     border: 1px solid rgba(255, 140, 140, 0.45);
@@ -1368,26 +1369,52 @@
      Dark is the default look. html[data-theme="light"] swaps the tokens and
      the few hard-coded dark surfaces; the glass recipe flips to frosted white.
      ===================================================================== */
-  .theme-toggle {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    width: 38px; height: 38px; padding: 0; border-radius: 999px; cursor: pointer;
-    color: var(--text); background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--lg-edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    transition: background 0.2s ease, transform 0.3s var(--expo);
+  /* Header theme switch: sliding knob (moon = dark, sun = light), lives inside the nav capsule */
+  .theme-switch {
+    position: relative; flex: none; order: 2; margin-left: 14px;
+    width: 58px; height: 32px; padding: 0; border-radius: 999px; cursor: pointer;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+    transition: background 0.3s ease, border-color 0.3s ease;
   }
-  .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-  .theme-toggle .i-moon { fill: currentColor; stroke: none; }
-  .theme-toggle .theme-label { display: none; font-family: var(--heading); font-weight: 600; font-size: 1.9rem; letter-spacing: -0.03em; }
-  .theme-toggle:hover { background: rgba(255, 255, 255, 0.12); transform: rotate(-12deg); }
-  html:not([data-theme="light"]) .theme-toggle .i-moon,
-  html[data-theme="light"] .theme-toggle .i-sun { display: none; }
+  .theme-switch svg { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .theme-switch .sw-moon path, .theme-switch .k-moon path { fill: currentColor; stroke: none; }
+  .theme-switch .sw-ico { position: absolute; top: 50%; margin-top: -7px; color: #8E8E94; transition: opacity 0.3s ease; }
+  .theme-switch .sw-sun { left: 8px; }
+  .theme-switch .sw-moon { right: 8px; }
+  .theme-switch .sw-knob {
+    position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center; color: #FFFFFF;
+    background: linear-gradient(180deg, #34353C, #18191E);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transform: translateX(26px);
+    transition: transform 0.38s var(--expo), background 0.3s ease, color 0.3s ease;
+  }
+  .theme-switch .sw-knob svg { grid-area: 1 / 1; transition: opacity 0.25s ease, transform 0.38s var(--expo); }
+  .theme-switch .k-sun { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  .theme-switch .sw-moon { opacity: 0; }
+  .theme-switch:hover .sw-knob { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), 0 0 0 4px rgba(255, 59, 60, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+  .theme-switch:focus-visible { outline: 2px solid var(--red-hi); outline-offset: 3px; }
+  .theme-switch::after { content: ''; position: absolute; inset: -7px -4px; }   /* 44px-tall touch target */
+  html[data-theme="light"] .theme-switch { background: rgba(15, 18, 30, 0.06); border-color: rgba(15, 18, 30, 0.14); box-shadow: inset 0 1px 3px rgba(15, 18, 30, 0.14); }
+  html[data-theme="light"] .theme-switch .sw-knob { transform: translateX(0); color: #C8780A; background: linear-gradient(180deg, #FFFFFF, #ECEEF2); box-shadow: 0 2px 6px rgba(20, 24, 45, 0.22), inset 0 1px 0 #FFFFFF; }
+  html[data-theme="light"] .theme-switch .k-sun { opacity: 1; transform: none; }
+  html[data-theme="light"] .theme-switch .k-moon { opacity: 0; transform: rotate(90deg) scale(0.6); }
+  html[data-theme="light"] .theme-switch .sw-sun { opacity: 0; }
+  html[data-theme="light"] .theme-switch .sw-moon { opacity: 1; color: #676C79; }
+  html[data-theme="light"] .theme-switch:hover .sw-knob { box-shadow: 0 2px 8px rgba(20, 24, 45, 0.25), 0 0 0 4px rgba(211, 32, 31, 0.12), inset 0 1px 0 #FFFFFF; }
+  @media (prefers-reduced-motion: reduce) { .theme-switch .sw-knob, .theme-switch .sw-knob svg { transition: none; } }
+  .navlinks { margin-left: auto; }
+  .nav-toggle { order: 3; }
+  @media (max-width: 1023px) {
+    .theme-switch { margin-left: auto; margin-right: 14px; }
+  }
   html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
     transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease !important;
   }
-  @media (max-width: 1023px) {
-    .theme-li { border-bottom: none !important; padding: 10px 0 0; }
-    .navlinks .theme-toggle { width: auto; height: auto; padding: 14px 18px; gap: 12px; }
-    .navlinks .theme-toggle .theme-label { display: inline; font-size: 1.2rem; }
+  /* the theme fade above must not stop the knob from sliding */
+  html.theme-anim .theme-switch .sw-knob, html.theme-anim .theme-switch .sw-knob svg, html.theme-anim .theme-switch .sw-ico {
+    transition: transform 0.38s var(--expo), opacity 0.25s ease, background 0.3s ease, color 0.3s ease !important;
   }
 
   html[data-theme="light"] {
@@ -1400,7 +1427,7 @@
     --text: #0C0E14;
     --sub: #23262F;
     --body: #3A3E49;
-    --muted: #6A6F7C;
+    --muted: #676C79;
     --red-hi: #D3201F;
     --lg-tint: rgba(255, 255, 255, 0.64);
     --lg-blur: blur(22px) saturate(160%);
@@ -1413,7 +1440,6 @@
   html[data-theme="light"] body { background: var(--bg); }
   html[data-theme="light"] .logo-mark { filter: invert(1) contrast(1.1); }
   html[data-theme="light"] header.scrolled nav.wrap { --lg-tint: rgba(255, 255, 255, 0.78); }
-  html[data-theme="light"] .theme-toggle { background: rgba(255, 255, 255, 0.7); box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(20, 24, 45, 0.08); }
   html[data-theme="light"] .rack-shade {
     background:
       linear-gradient(90deg, rgba(238, 240, 244, 0.25) 0%, rgba(238, 240, 244, 0.6) 11%, rgba(238, 240, 244, 0.42) 50%, rgba(238, 240, 244, 0.08) 100%),
@@ -1446,9 +1472,9 @@
   html[data-theme="light"] .dp-node { background: var(--bg); }
   html[data-theme="light"] .dp-log { background: rgba(238, 240, 244, 0.9); }
   html[data-theme="light"] .variant-badge, html[data-theme="light"] .dp-count { color: var(--muted); }
-  html[data-theme="light"] .role-badge { color: #128a47; background: rgba(46, 213, 115, 0.14); border-color: rgba(18, 138, 71, 0.35); }
-  html[data-theme="light"] .sim-meta .ok, html[data-theme="light"] .reg-list li span:last-child, html[data-theme="light"] .dp-status .ok { color: #128a47; }
-  html[data-theme="light"] .sim-meta .warn, html[data-theme="light"] .project-kind b { color: #B26A00; }
+  html[data-theme="light"] .role-badge { color: #107C40; background: rgba(46, 213, 115, 0.14); border-color: rgba(18, 138, 71, 0.35); }
+  html[data-theme="light"] .sim-meta .ok, html[data-theme="light"] .reg-list li span:last-child, html[data-theme="light"] .dp-status .ok { color: #107C40; }
+  html[data-theme="light"] .sim-meta .warn, html[data-theme="light"] .project-kind b { color: #9D5D00; }
   @media (max-width: 1023px) {
     html[data-theme="light"] .navlinks { background: rgba(238, 240, 244, 0.86); }
   }
@@ -1457,13 +1483,13 @@
   }
 
   /* Light theme: stronger, darker accents so the project demos read on white */
-  html[data-theme="light"] .ci-stages li { color: #6A6F7C; background: rgba(15, 18, 30, 0.03); }
+  html[data-theme="light"] .ci-stages li { color: #676C79; background: rgba(15, 18, 30, 0.03); }
   html[data-theme="light"] .ci-stages li.done { color: #0E6B37; border-color: #2DB866; background: rgba(46, 213, 115, 0.12); }
   html[data-theme="light"] .ci-stages li.done::before { background: #16A34A; }
   html[data-theme="light"] .ci-stages li.run { color: #8A4B00; border-color: #E08A00; background: rgba(255, 176, 32, 0.16); }
   html[data-theme="light"] .ci-stages li.run::before { background: #E08A00; box-shadow: 0 0 0 3px rgba(224, 138, 0, 0.25); }
   html[data-theme="light"] .bg-env[data-env="blue"] b { color: #1D5FD0; }
-  html[data-theme="light"] .bg-env[data-env="green"] b { color: #138A45; }
+  html[data-theme="light"] .bg-env[data-env="green"] b { color: #107C40; }
   html[data-theme="light"] .bg-env.live[data-env="blue"] { border-color: #2F6FD6; background: rgba(47, 111, 214, 0.08); box-shadow: 0 0 0 3px rgba(47, 111, 214, 0.12); }
   html[data-theme="light"] .bg-env.live[data-env="green"] { border-color: #16A34A; background: rgba(22, 163, 74, 0.08); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12); }
   html[data-theme="light"] .bg-split { background: rgba(15, 18, 30, 0.12); }
@@ -1477,8 +1503,8 @@
   html[data-theme="light"] .obs-beats i.slow { background: #E08A00; }
   html[data-theme="light"] .gd-spark polyline { stroke: #D3201F; stroke-width: 2; }
   html[data-theme="light"] .reg-list li.bad span:last-child { color: #C0161A; }
-  html[data-theme="light"] .reg-list li.pending span:last-child { color: #B26A00; }
-  html[data-theme="light"] .gd-note { color: #6A6F7C; opacity: 1; }
+  html[data-theme="light"] .reg-list li.pending span:last-child { color: #9D5D00; }
+  html[data-theme="light"] .gd-note { color: #676C79; opacity: 1; }
 
   /* messaging flow: every node the same size (queue bars sit inside the broker's box) */
   .mq-node, .mq-node.broker {
@@ -1494,7 +1520,7 @@
   html[data-theme="light"] .dp-node.active { border-color: #D3201F; box-shadow: 0 0 0 4px rgba(211, 32, 31, 0.18); }
   html[data-theme="light"] .dp-node.lit { background: #D3201F; border-color: #B3161A; }
   html[data-theme="light"] .dp-node svg { stroke: #fff; }
-  html[data-theme="light"] .dp-label { color: #6A6F7C; }
+  html[data-theme="light"] .dp-label { color: #676C79; }
   html[data-theme="light"] .dp-label.lit { color: #B3161A; }
   html[data-theme="light"] .dp-rail { background: rgba(15, 18, 30, 0.18); }
   html[data-theme="light"] .dp-fill { background: #D3201F; }
@@ -1508,7 +1534,7 @@
   html[data-theme="light"] .dp-srv .led.green { background: #2ED573; }
   html[data-theme="light"] .dp-srv .led.amber { background: #FFB020; }
   html[data-theme="light"] .dp-status { color: #3A3E49; }
-  html[data-theme="light"] .dp-status .ok { color: #128a47; }
+  html[data-theme="light"] .dp-status .ok { color: #107C40; }
   html[data-theme="light"] .dp-log { color: #3A3E49; }
 
   /* 3D NS crown logo: stacked copies of the mark form an extruded red edge; the stack turns slowly in 3D */
@@ -1531,22 +1557,6 @@
     .stat:nth-child(odd) { padding-left: 18px; }
     .stat:nth-child(even) { padding-left: 16px; }
     .stat { padding-right: 12px; }
-  }
-
-  /* Theme toggle: its own glass button in the top-right corner; the nav capsule leaves room for it */
-  .theme-toggle {
-    position: fixed; z-index: 31;
-    top: calc(env(safe-area-inset-top, 0px) + 23px); right: 16px;
-    width: 40px; height: 40px;
-    background: var(--lg-spec), var(--lg-sheen), var(--lg-tint);
-    -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
-    box-shadow: var(--lg-rim), var(--lg-drop);
-  }
-  .theme-toggle .theme-label { display: none !important; }
-  nav.wrap { width: min(1124px, calc(100% - 136px)); }
-  @media (max-width: 760px) {
-    nav.wrap { width: auto; margin-left: 12px; margin-right: 64px; }
-    .theme-toggle { top: calc(env(safe-area-inset-top, 0px) + 20px); right: 12px; }
   }
 
   /* timeline: run the line through the centre of the dots (dot = 12px + 2px border each side) */
@@ -1655,9 +1665,9 @@
   html[data-theme="light"] .bg-env, html[data-theme="light"] .ci-stages li, html[data-theme="light"] .mq-node,
   html[data-theme="light"] .reg-list li { border: 1px solid rgba(15, 18, 30, 0.45); }
   html[data-theme="light"] .bg-env.live[data-env="blue"] { border-color: #1D5FD0; }
-  html[data-theme="light"] .bg-env.live[data-env="green"] { border-color: #138A45; }
-  html[data-theme="light"] .ci-stages li.done { border-color: #138A45; }
-  html[data-theme="light"] .ci-stages li.run { border-color: #B26A00; }
+  html[data-theme="light"] .bg-env.live[data-env="green"] { border-color: #107C40; }
+  html[data-theme="light"] .ci-stages li.done { border-color: #107C40; }
+  html[data-theme="light"] .ci-stages li.run { border-color: #9D5D00; }
   html[data-theme="light"] .mq-node.broker { border-color: #B3161A; }
   html[data-theme="light"] .gd-bar, html[data-theme="light"] .bg-split, html[data-theme="light"] .obs-vol { box-shadow: inset 0 0 0 1px rgba(15, 18, 30, 0.3); }
 
@@ -2202,12 +2212,12 @@
       <li><a href="https://github.com/mnishanth23" target="_blank" rel="noopener">GitHub</a></li>
       <li><a href="https://mnishanth23.github.io/resume.pdf" download class="btn btn-red btn-sm">Resume <svg><use href="#arrow"/></svg></a></li>
     </ul>
+    <button class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Toggle light / dark">
+      <svg class="sw-ico sw-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="sw-ico sw-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>
+      <span class="sw-knob" aria-hidden="true"><svg class="k-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg><svg class="k-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
+    </button>
   </nav>
-  <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle light / dark">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>
-        <span class="theme-label">Theme</span>
-      </button>
 </header>
 
 <main id="top">
@@ -2876,6 +2886,12 @@
 
     /* ---------- Decide whether to go 3D ---------- */
     if (reduceMotion) return;
+    // Phones (incl. landscape): no WebGL. A full-screen scene redrawing every frame under
+    // the frosted-glass panels drops scrolling to ~13 fps on a mid-range phone; without
+    // it the page scrolls at ~55-60 fps. Phones keep the light 2D network background.
+    var coarse = window.matchMedia('(pointer: coarse)').matches;
+    if (window.matchMedia('(max-width: 760px)').matches ||
+        (coarse && Math.min(screen.width, screen.height) < 600)) return;
 
     // Load the 3D scene after the page is up and the hero intro has played, so it never
     // competes with first paint; then build it when the browser is idle.
@@ -4370,11 +4386,11 @@
   /* ---------- Light / dark theme toggle ----------
      Saves the choice in localStorage and tells the 3D scene (themechange event). */
   (function () {
-    var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+    var root = document.documentElement, btn = document.querySelector('.theme-switch');
     if (!btn) return;
     function sync() {
       var light = isLight();
-      btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+      btn.setAttribute('aria-checked', light ? 'false' : 'true');
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', light ? '#EEF0F4' : '#000000');
     }

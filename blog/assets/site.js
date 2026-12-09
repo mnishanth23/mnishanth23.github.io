@@ -18,13 +18,19 @@
     w.innerHTML = html + '<img src="../logo-mark.png" alt="" class="l3d-face"></span>';
     logoImg.replaceWith(w);
   }
+  var SUN = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>';
+  var MOON = '<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/>';
   var btn = document.createElement('button');
-  btn.className = 'theme-toggle'; btn.type = 'button'; btn.title = 'Toggle light / dark';
-  btn.innerHTML = '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>' +
-                  '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>';
-  document.body.appendChild(btn);
+  btn.className = 'theme-switch'; btn.type = 'button'; btn.title = 'Toggle light / dark';
+  btn.setAttribute('role', 'switch'); btn.setAttribute('aria-label', 'Dark mode');
+  btn.innerHTML = '<svg class="sw-ico sw-sun" viewBox="0 0 24 24" aria-hidden="true">' + SUN + '</svg>' +
+                  '<svg class="sw-ico sw-moon" viewBox="0 0 24 24" aria-hidden="true">' + MOON + '</svg>' +
+                  '<span class="sw-knob" aria-hidden="true"><svg class="k-moon" viewBox="0 0 24 24">' + MOON + '</svg><svg class="k-sun" viewBox="0 0 24 24">' + SUN + '</svg></span>';
+  // inside the header capsule, right after the links (before the mobile menu button)
+  var nav = document.querySelector('.site-header nav');
+  if (nav) nav.insertBefore(btn, nav.querySelector('.nav-toggle')); else document.body.appendChild(btn);
   function sync() {
-    btn.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('aria-checked', isLight() ? 'false' : 'true');
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', isLight() ? '#EEF0F4' : '#000000');
     var cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.setAttribute('content', isLight() ? 'light' : 'dark');
   }

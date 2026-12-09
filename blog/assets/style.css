@@ -448,7 +448,7 @@ html.menu-open .site-header { z-index: 60; background: #000; border-bottom-color
 .code-head .label::before { content: '■ '; color: var(--red-hi); }
 .code pre { overflow-x: auto; padding: 18px 18px 20px; font-family: var(--mono); font-size: .84rem; line-height: 1.7; color: var(--sub); tab-size: 2; }
 .code code { font-family: inherit; }
-.code .c { color: #6E6E75; font-style: italic; }   /* comment */
+.code .c { color: #797981; font-style: italic; }   /* comment */
 .code .k { color: var(--red-hi); }                  /* key / keyword */
 .code .s { color: #9FE2BF; }                        /* string / value */
 .copy-btn { font-family: var(--mono); font-size: .72rem; background: none; border: 1px solid var(--line-strong); color: var(--sub); padding: 4px 10px; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
