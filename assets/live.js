@@ -5,7 +5,8 @@
    window.getLiveData()        → Promise<data> (shared, cached; used by the terminal's `github`)
    window.liveRelTime(iso)     → "3d ago"
 
-   Unauthenticated GitHub REST API (60 req/h/IP). One fetch round = 4 requests,
+   Unauthenticated GitHub REST API (60 req/h/IP); if that fails, the daily snapshot in
+   data/github.json (see .github/workflows/github-snapshot.yml). One fetch round = 4 requests,
    cached in localStorage for 30 min; failures are remembered for 5 min so a
    rate-limited visitor doesn't keep hammering the API. Nothing here blocks render.
    ===================================================================== */
@@ -90,9 +91,11 @@
         .slice(0, 3)
         .map(function (r) { return { name: r.name, url: r.html_url, lang: r.language || null, pushed: r.pushed_at }; });
     }
-    if (Array.isArray(commits) && commits[0] && commits[0].commit) {
-      d.lastDeploy = (commits[0].commit.committer || commits[0].commit.author || {}).date || null;
-      d.deployUrl = commits[0].html_url || null;
+    // newest commit that isn't the daily snapshot bot, so "last deploy" is a real site change
+    var real = Array.isArray(commits) ? commits.filter(function (x) { return x && x.commit && !(x.author && x.author.login === 'github-actions[bot]'); })[0] : null;
+    if (real) {
+      d.lastDeploy = (real.commit.committer || real.commit.author || {}).date || null;
+      d.deployUrl = real.html_url || null;
     }
     // runs: null = request failed (unknown); 404 / no runs = monitor not started yet
     if (runs && runs.__notFound) d.uptime = { checks: [] };
@@ -108,6 +111,24 @@
     return d;
   }
 
+  // data/github.json: written daily by .github/workflows/github-snapshot.yml with the repo token,
+  // served from this site, so it isn't subject to the visitor's GitHub API rate limit
+  function getSnapshot() {
+    return fetch('/data/github.json', { credentials: 'omit', cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (s) {
+      var d = normalize(s.user, s.repos, s.commits, s.runs);
+      if (d.publicRepos == null && !d.repos.length) throw new Error('empty snapshot');
+      d.snapshotAt = s.snapshotAt || null;
+      writeCache({ d: d });
+      return d;
+    }).catch(function () {
+      writeCache({ fail: true });
+      throw new Error('GitHub data unavailable');
+    });
+  }
+
   var inflight = null;
   function getLiveData() {
     var c = readCache(), age = c ? Date.now() - c.t : Infinity;
@@ -119,7 +140,7 @@
     inflight = Promise.all([
       soft(getJSON('/users/' + GH_USER)),
       soft(getJSON('/users/' + GH_USER + '/repos?sort=pushed&per_page=6')),
-      soft(getJSON('/repos/' + GH_USER + '/' + SITE_REPO + '/commits?per_page=1')),
+      soft(getJSON('/repos/' + GH_USER + '/' + SITE_REPO + '/commits?per_page=10')),
       // scheduled runs of the repo, filtered to uptime.yml below. (The per-workflow endpoint
       // /actions/workflows/uptime.yml/runs 404s — a console error — until the workflow exists.)
       soft(getJSON('/repos/' + GH_USER + '/' + SITE_REPO + '/actions/runs?event=schedule&per_page=60'))
@@ -128,8 +149,7 @@
       var d = normalize(res[0], res[1], res[2], res[3]);
       if (d.publicRepos == null && !d.repos.length && !d.lastDeploy) {
         if (stale) return stale;               // rate-limited / offline: fall back to old data
-        writeCache({ fail: true });
-        throw new Error('GitHub data unavailable');
+        return getSnapshot();                  // else the daily snapshot this site publishes
       }
       writeCache({ d: d });
       return d;

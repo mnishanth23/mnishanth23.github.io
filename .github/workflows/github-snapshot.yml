@@ -1,0 +1,59 @@
+# Daily snapshot of the public GitHub data shown in the homepage's "Live from GitHub" panel.
+# assets/live.js asks the GitHub API directly first; that API allows only 60 requests an hour per
+# visitor network, so on busy networks (offices, colleges, mobile carriers) it can be rate-limited.
+# Then the panel falls back to data/github.json, written here with the repo token (no visitor limit).
+# Commits only when the data changed, so at most once a day.
+name: GitHub snapshot
+
+on:
+  schedule:
+    - cron: '17 3 * * *'   # 03:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: github-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch public GitHub data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: mnishanth23
+          SITE_REPO: mnishanth23.github.io
+        shell: bash
+        run: |
+          set -euo pipefail
+          # the same four reads live.js makes, trimmed to the fields it uses
+          user=$(gh api "users/$OWNER" --jq '{public_repos}')
+          repos=$(gh api "users/$OWNER/repos?sort=pushed&per_page=6" --jq '[.[] | {name, html_url, language, pushed_at}]')
+          # skip this workflow's own commits, so "last deploy" stays a real site change
+          commits=$(gh api "repos/$OWNER/$SITE_REPO/commits?per_page=10" \
+            --jq '[.[] | select((.author.login // "") != "github-actions[bot]") | {html_url, author: {login: (.author.login // "")}, commit: {committer: {date: .commit.committer.date}}}][0:1]')
+          runs=$(gh api "repos/$OWNER/$SITE_REPO/actions/runs?event=schedule&per_page=60" \
+            --jq '{workflow_runs: [.workflow_runs[] | {path, name, status, conclusion, updated_at, html_url}]}')
+          mkdir -p data
+          jq -n --argjson user "$user" --argjson repos "$repos" --argjson commits "$commits" --argjson runs "$runs" \
+            '{user: $user, repos: $repos, commits: $commits, runs: $runs}' > data/github.new.json
+          # the timestamp is left out of the comparison, so an unchanged snapshot makes no commit
+          if [ -f data/github.json ] && cmp -s <(jq -S 'del(.snapshotAt)' data/github.json) <(jq -S . data/github.new.json); then
+            echo "Snapshot unchanged."
+            rm data/github.new.json
+            exit 0
+          fi
+          jq --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '. + {snapshotAt: $t}' data/github.new.json > data/github.json
+          rm data/github.new.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/github.json
+          git commit -m 'chore: refresh GitHub snapshot for the live panel'
+          git push
