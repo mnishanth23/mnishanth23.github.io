@@ -1872,6 +1872,88 @@
   html[data-theme="light"] .dest-log li.live .dl-ck::after { border-color: #fff; }
   @media (prefers-reduced-motion: reduce) { .dl-cur { animation: none; } }
 </style>
+<style>
+
+  .rollout-plan { margin-top: 18px; max-width: 560px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+  .rp-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--sub); }
+  .rp-head b { color: var(--red-hi); font-weight: 600; }
+  .rp-dot { width: 8px; height: 8px; border-radius: 50%; background: #2ED573; box-shadow: 0 0 8px rgba(46, 213, 115, 0.8); animation: rpPulse 1.6s ease-in-out infinite; }
+  @keyframes rpPulse { 50% { opacity: 0.35; } }
+  .rp-hint { margin-left: auto; color: var(--muted); }
+  .rp-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; margin-top: 10px; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 14px; }
+  .rp-list a { color: var(--muted); text-decoration: none; }
+  .rp-list a:hover { color: var(--text); }
+  .rp-list b { color: var(--text); font-weight: 600; }
+  .eb-svc { color: var(--muted); letter-spacing: 0.06em; text-transform: none; }
+  html[data-theme="light"] .rp-dot { background: #107C40; box-shadow: none; }
+  @media (max-width: 760px) { .rp-list { grid-template-columns: minmax(0, 1fr); } .rp-hint { margin-left: 0; width: 100%; } .eb-svc { display: block; margin-top: 4px; } }
+  @media (prefers-reduced-motion: reduce) { .rp-dot { animation: none; } }
+</style>
+<style>
+
+  .war-story { margin-top: 18px; padding: 26px 28px; border-radius: 22px; position: relative; overflow: hidden; border-left: 3px solid #FFB020; }
+  .ws-head { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; }
+  .ws-tag { color: #FFB020; text-transform: uppercase; letter-spacing: 0.14em; }
+  .ws-where { color: var(--muted); }
+  .war-story h3 { font-family: var(--heading); font-size: 1.35rem; letter-spacing: -0.02em; margin: 10px 0 16px; color: var(--text); }
+  .ws-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: ws; }
+  .ws-steps li { position: relative; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+  .ws-steps li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--red-hi); }
+  .ws-steps li:nth-child(3)::before, .ws-steps li:nth-child(4)::before { background: #2ED573; }
+  .ws-k { display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .ws-steps p { font-size: 0.92rem; line-height: 1.55; color: var(--body); }
+  .ws-steps b { color: var(--text); }
+  .ws-more { display: inline-flex; gap: 8px; margin-top: 18px; font-family: var(--mono); font-size: 0.84rem; color: var(--red-hi); text-decoration: none; }
+  .ws-more:hover .arr { transform: translateX(4px); }
+  .ws-more .arr { transition: transform 0.25s var(--expo); }
+  html[data-theme="light"] .war-story { border-left-color: #9D5D00; }
+  html[data-theme="light"] .ws-tag { color: #9D5D00; }
+  html[data-theme="light"] .ws-steps li:nth-child(3)::before, html[data-theme="light"] .ws-steps li:nth-child(4)::before { background: #107C40; }
+  @media (max-width: 900px) { .ws-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .war-story { padding: 20px 18px; } .ws-steps { grid-template-columns: minmax(0, 1fr); } .war-story h3 { font-size: 1.15rem; } }
+</style>
+<style>
+
+  /* Chapter progress bar: one column per section, the line runs exactly from the first dot to the
+     last and fills with your progress between them. Passed = red ✓, current = red ring,
+     deploying = amber pulse, ahead = hollow. */
+  .rollout-bar {
+    position: fixed; z-index: 35; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    width: min(600px, calc(100% - 240px)); padding: 10px 14px 9px; border-radius: 999px;
+    background: var(--lg-sheen), var(--lg-tint); -webkit-backdrop-filter: var(--lg-blur); backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-edge); box-shadow: var(--lg-rim), var(--lg-drop);
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.03em;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+  }
+  .rollout-bar.on { opacity: 1; pointer-events: auto; }
+  footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }   /* bar (14px offset + 59px) + 24px gap, so the fixed bar never covers the footer */
+  .rb-inner { position: relative; }
+  .rb-track { position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 6px; height: 2px; border-radius: 2px; background: var(--line-strong); overflow: hidden; }
+  .rb-fill { display: block; height: 100%; width: 0; background: var(--red-hi); transition: width 0.25s ease-out; }
+  .rb-steps { position: relative; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rb-steps a { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .rb-steps a:hover { color: var(--text); }
+  .rb-steps i {
+    box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--bg); border: 2px solid var(--line-strong); transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .rb-steps svg { width: 8px; height: 8px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 0.2s; }
+  .rb-steps li.done i { background: var(--red-hi); border-color: var(--red-hi); }
+  .rb-steps li.done svg { opacity: 1; }
+  .rb-steps li.now i { border-color: var(--red-hi); box-shadow: 0 0 0 4px rgba(255, 59, 60, 0.2); }
+  .rb-steps li.run i { border-color: #FFB020; background: var(--bg); box-shadow: none; animation: rbPulse 1.2s ease-in-out infinite; }
+  .rb-steps li.now a { color: var(--text); font-weight: 600; }
+  @keyframes rbPulse { 50% { box-shadow: 0 0 0 5px rgba(255, 176, 32, 0.25); } }
+  html[data-theme="light"] .rb-steps li.now i { box-shadow: 0 0 0 4px rgba(211, 32, 31, 0.16); }
+  html[data-theme="light"] .rb-steps li.run i { border-color: #C8780A; }
+  .rb-now { display: none; }
+  @media (max-width: 760px) {
+    .rollout-bar { width: auto; left: 12px; right: 118px; transform: none; padding: 10px 12px 8px; }
+    .rb-steps span { display: none; }
+    .rb-now { display: block; margin-top: 7px; text-align: center; color: var(--text); font-weight: 600; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rb-steps li.run i { animation: none; } .rb-fill { transition: none; } }
+</style>
 </head>
 <body>
 <!-- Opening loader v4 (see "OPENING LOADER" CSS). Removed from the DOM when it finishes. -->
@@ -2283,6 +2365,15 @@
             <a href="#projects" class="btn btn-line">See my work <svg><use href="#arrow"/></svg></a>
           </div>
           <div id="term" class="hero-term"></div>
+          <div class="rollout-plan" aria-label="This page is one release">
+            <div class="rp-head"><span class="rp-dot"></span>release <b>v<span data-rel>2026.12</span></b> · 4 services → production <span class="rp-hint">scroll to roll out ↓</span></div>
+            <ol class="rp-list">
+              <li><a href="#experience"><b>experience</b> → node/prod-01</a></li>
+              <li><a href="#projects"><b>projects</b> → node/prod-02</a></li>
+              <li><a href="#about"><b>about</b> → node/prod-03</a></li>
+              <li><a href="#contact"><b>contact</b> → edge/lb-01 :443</a></li>
+            </ol>
+          </div>
         </div>
 
         <div class="avatar" id="avatar">
@@ -2312,7 +2403,7 @@
       <div class="dp" data-dp="experience" aria-hidden="true"></div>
       <div class="dp-body">
       <div class="section-head">
-        <span class="eyebrow">01 / Experience</span>
+        <span class="eyebrow">01 / Experience <span class="eb-svc">· svc 1/4 → node/prod-01</span></span>
         <h2>Where I've been shipping</h2>
       </div>
       <div class="experience-card panel">
@@ -2382,6 +2473,17 @@
           </div>
         </div>
       </div>
+      <aside class="war-story panel" aria-label="Incident report">
+        <div class="ws-head"><span class="ws-tag">⚡ Incident report</span><span class="ws-where">backend server · AI-SaaS product</span></div>
+        <h3>The disk was filling up, and it wasn't the database.</h3>
+        <ol class="ws-steps">
+          <li><span class="ws-k">Symptom</span><p>Free disk running low on a server shared by MongoDB, MariaDB, Redis and the application, so every service on it was at risk.</p></li>
+          <li><span class="ws-k">Root cause</span><p>Not logs or uploads: Prometheus was keeping a full year of metrics, and its data volume had grown to <b>127 GB</b>.</p></li>
+          <li><span class="ws-k">Fix</span><p>Cut retention from one year to 90 days. The volume dropped to <b>14 GB</b>, freeing <b>~113 GB</b>.</p></li>
+          <li><span class="ws-k">Lesson</span><p>Size retention from how far back people actually query, with a size limit as a safety net, instead of adding disk.</p></li>
+        </ol>
+        <a class="ws-more" href="blog/prometheus-retention-108gb.html">Read the full write-up <span class="arr">→</span></a>
+      </aside>
       </div>
     </section>
 
@@ -2389,7 +2491,7 @@
       <div class="dp" data-dp="projects" aria-hidden="true"></div>
       <div class="dp-body">
       <div class="section-head">
-        <span class="eyebrow">02 / Projects</span>
+        <span class="eyebrow">02 / Projects <span class="eb-svc">· svc 2/4 → node/prod-02</span></span>
         <h2>Things I've built</h2>
       </div>
       <div class="project-grid">
@@ -2485,8 +2587,8 @@
 
     <section class="writing" id="writing">
       <div class="section-head">
-        <span class="eyebrow">Writing</span>
-        <div class="writing-head"><h2>Latest posts</h2><a class="writing-all" href="blog/index.html">All posts <span class="arr">→</span></a></div>
+        <span class="eyebrow">Release notes <span class="eb-svc">· from the blog</span></span>
+        <div class="writing-head"><h2>Notes from production</h2><a class="writing-all" href="blog/index.html">All posts <span class="arr">→</span></a></div>
       </div>
       <div class="project-grid">
         <a class="project-card post-card" href="blog/elasticsearch-7-11-to-7-17-upgrade.html">
@@ -2517,7 +2619,7 @@
       <div class="dp" data-dp="about" aria-hidden="true"></div>
       <div class="dp-body">
       <div class="section-head">
-        <span class="eyebrow">03 / About</span>
+        <span class="eyebrow">03 / About <span class="eb-svc">· svc 3/4 → node/prod-03</span></span>
         <h2>A bit about me</h2>
       </div>
       <div class="about-grid">
@@ -2599,7 +2701,7 @@
       <div class="dp-body">
       <div class="contact">
         <div>
-          <span class="eyebrow">04 / Destination: production</span>
+          <span class="eyebrow">04 / Destination: production <span class="eb-svc">· svc 4/4 → edge/lb-01</span></span>
           <h2>Hiring for a DevOps or <span class="red">SRE role?</span></h2>
           <p class="sub">Based in Rajapalayam, Tamil Nadu, India. Open to full-time DevOps / SRE roles. Email is the fastest way to reach me.</p>
           <a href="mailto:imnishanth23@gmail.com" class="btn btn-red">Say hello <svg><use href="#arrow"/></svg></a>
@@ -2625,12 +2727,26 @@
     </section>
   </div>
 </main>
+<nav class="rollout-bar" aria-label="Page sections">
+  <div class="rb-inner">
+    <div class="rb-track" aria-hidden="true"><span class="rb-fill"></span></div>
+    <ol class="rb-steps">
+      <li data-k="top"><a href="#top"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5.3 4.2 7.3 7.9 2.9"/></svg></i><span>start</span></a></li>
+      <li data-k="experience"><a href="#experience"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5.3 4.2 7.3 7.9 2.9"/></svg></i><span>experience</span></a></li>
+      <li data-k="projects"><a href="#projects"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5.3 4.2 7.3 7.9 2.9"/></svg></i><span>projects</span></a></li>
+      <li data-k="writing"><a href="#writing"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5.3 4.2 7.3 7.9 2.9"/></svg></i><span>writing</span></a></li>
+      <li data-k="about"><a href="#about"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5.3 4.2 7.3 7.9 2.9"/></svg></i><span>about</span></a></li>
+      <li data-k="contact"><a href="#contact"><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5.3 4.2 7.3 7.9 2.9"/></svg></i><span>contact</span></a></li>
+    </ol>
+  </div>
+  <span class="rb-now" aria-live="polite"></span>
+</nav>
 
 <footer>
   <div class="wrap">
     <span>© <span data-year>2026</span> Nishanth M</span>
     <span id="status-pill"></span>
-    <span>DevOps Engineer | SRE</span>
+    <span>release v<span data-rel>2026.12</span> · rolled out by Nishanth M</span>
   </div>
 </footer>
 
@@ -4526,6 +4642,42 @@
   update();
 })();
 </script>
-<script>document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+<script>(function () { var d = new Date(); document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = d.getFullYear(); });
+  document.querySelectorAll('[data-rel]').forEach(function (el) { el.textContent = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0'); }); })();</script>
+<script>
+
+(function () {
+  var bar = document.querySelector('.rollout-bar'); if (!bar) return;
+  var fill = bar.querySelector('.rb-fill'), now = bar.querySelector('.rb-now');
+  var steps = [].slice.call(bar.querySelectorAll('li'));
+  var secs = steps.map(function (li) { var k = li.getAttribute('data-k'); return k === 'top' ? null : document.getElementById(k); });
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.scrollY || 0, vh = innerHeight, max = Math.max(1, document.documentElement.scrollHeight - vh);
+    bar.classList.toggle('on', y > vh * 0.35);
+    // section tops in page coordinates; "start" is the top of the page
+    var tops = secs.map(function (el) { return el ? el.getBoundingClientRect().top + y : 0; });
+    var ref = y + vh * 0.45, cur = 0;
+    for (var i = 1; i < tops.length; i++) if (tops[i] <= ref) cur = i;
+    var frac = 0;
+    if (y >= max - 4) { cur = steps.length - 1; }
+    else if (cur < tops.length - 1) frac = Math.max(0, Math.min(1, (ref - tops[cur]) / Math.max(1, tops[cur + 1] - tops[cur])));
+    fill.style.width = ((cur + frac) / (steps.length - 1) * 100).toFixed(2) + '%';
+    steps.forEach(function (li, i) {
+      var el = secs[i], run = !!(el && el.classList.contains('dp-run'));
+      li.classList.toggle('now', i === cur);
+      li.classList.toggle('run', run);
+      li.classList.toggle('done', i < cur && !run);
+      var a = li.querySelector('a'); if (i === cur) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+    });
+    now.textContent = steps[cur].querySelector('span').textContent;
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+  new MutationObserver(onScroll).observe(document.querySelector('main'), { attributes: true, subtree: true, attributeFilter: ['class'] });
+  update();
+})();
+</script>
 </body>
 </html>
