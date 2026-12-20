@@ -822,6 +822,16 @@
       linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 22%, transparent 78%, rgba(0, 0, 0, 0.6) 100%);
   }
   html.has-rack .net { opacity: 0.4; }
+  /* Phones (no WebGL): a still render of the cluster in the hero. A CSS background, so only
+     phones download it, and only the picture for the current theme (25 KB dark / 20 KB light). */
+  .k8s-static { display: none; }
+  html.k8s-static-on .k8s-static {
+    display: block; width: 100%; aspect-ratio: 800 / 536; margin: 20px 0 4px;
+    background: url(assets/k8s-cluster-dark.webp) center / cover no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
+  }
+  html.k8s-static-on[data-theme="light"] .k8s-static { background-image: url(assets/k8s-cluster-light.webp); }
   html.has-rack .stage::before { opacity: 0.6; }
 
   /* The emerge tilt below makes a section's bottom edge render wider than the
@@ -2282,6 +2292,7 @@
             <a href="#contact" class="btn btn-red">Get in touch <svg><use href="#arrow"/></svg></a>
             <a href="#projects" class="btn btn-line">See my work <svg><use href="#arrow"/></svg></a>
           </div>
+          <div class="k8s-static" role="img" aria-label="The Kubernetes cluster from the desktop hero: a control plane linked to worker nodes for experience, projects, about and contact"></div>
           <div id="term" class="hero-term"></div>
         </div>
 
@@ -2524,7 +2535,7 @@
         <div class="about-col">
           <div class="about-copy panel">
             <p class="lead">I like infrastructure that nobody has to think about — deployments that just work, and incidents that get shorter every quarter instead of longer.</p>
-            <p>I'm a DevOps/SRE engineer with 2+ years at SMI Tech Group, promoted three times from Intern to Associate DevOps Engineer. I run containerised platforms across develop, stage, UAT and Production environments. My work covers CI/CD, observability, databases and messaging infrastructure, and more recently GPU-based LLM/OCR inference serving. I'm hands-on in production support: incident response, root-cause analysis and making sure the same failure doesn't happen twice.</p>
+            <p>I'm a DevOps/SRE engineer with 2+ years at SMI Tech Group, promoted three times to Associate DevOps Engineer. I run containerised platforms across develop, stage, UAT and Production environments. My work covers CI/CD, observability, databases and messaging infrastructure, and more recently GPU-based LLM/OCR inference serving. I'm hands-on in production support: incident response, root-cause analysis and making sure the same failure doesn't happen twice.</p>
             <p class="edu">
               <strong>B.E. Computer Science and Engineering</strong>
               Loyola Institute of Technology and Science, Thovalai (2019–2023) · CGPA 7.8 / 10 · English (professional), Tamil (native)
@@ -2944,7 +2955,7 @@
     // it the page scrolls at ~55-60 fps. Phones keep the light 2D network background.
     var coarse = window.matchMedia('(pointer: coarse)').matches;
     if (window.matchMedia('(max-width: 760px)').matches ||
-        (coarse && Math.min(screen.width, screen.height) < 600)) return;
+        (coarse && Math.min(screen.width, screen.height) < 600)) { root.classList.add('k8s-static-on'); return; }
 
     // Load the 3D scene after the page is up and the hero intro has played, so it never
     // competes with first paint; then build it when the browser is idle.
