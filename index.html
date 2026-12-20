@@ -1835,6 +1835,34 @@
   @media (max-width: 760px) { .rack-tip { display: none; } }
 
 </style>
+<style>
+  /* Contact: "destination" rollout summary (ticks each section live as its deploy finishes) */
+  .dest-log { margin-top: 26px; max-width: 440px; padding: 16px 18px; border-radius: 16px; font-family: var(--mono); font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line-strong); }
+  .dl-head { display: flex; align-items: center; gap: 8px; color: var(--sub); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.7rem; }
+  .dl-dot { width: 8px; height: 8px; border-radius: 50%; background: #FFB020; transition: background 0.4s, box-shadow 0.4s; }
+  .dest-log.all .dl-dot { background: #2ED573; box-shadow: 0 0 10px rgba(46, 213, 115, 0.8); }
+  .dl-title { color: #FFB020; transition: color 0.4s; }
+  .dest-log.all .dl-title { color: #2ED573; }
+  .dl-count { margin-left: auto; color: var(--muted); letter-spacing: 0.06em; }
+  .dest-log ul { list-style: none; margin: 12px 0 14px; display: grid; gap: 7px; }
+  .dest-log li { display: flex; align-items: center; gap: 10px; color: var(--muted); transition: color 0.3s; }
+  .dest-log li.live { color: var(--text); }
+  .dl-ck { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--line-strong); flex: none; position: relative; transition: background 0.3s, border-color 0.3s; }
+  .dest-log li.live .dl-ck { background: #2ED573; border-color: #2ED573; }
+  .dest-log li.live .dl-ck::after { content: ''; position: absolute; left: 4px; top: 1px; width: 4px; height: 7px; border: solid #0b0b0d; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .dl-host { margin-left: auto; color: var(--muted); font-size: 0.72rem; }
+  .dl-next { display: block; padding-top: 12px; border-top: 1px dashed var(--line-strong); color: var(--sub); text-decoration: none; }
+  .dl-next b { color: var(--red-hi); }
+  .dl-cur { animation: dlBlink 1s steps(1) infinite; color: var(--red-hi); }
+  @keyframes dlBlink { 50% { opacity: 0; } }
+  html[data-theme="light"] .dest-log { background: rgba(255, 255, 255, 0.6); }
+  html[data-theme="light"] .dest-log.all .dl-dot, html[data-theme="light"] .dest-log li.live .dl-ck { background: #107C40; border-color: #107C40; box-shadow: none; }
+  html[data-theme="light"] .dl-title { color: #9D5D00; }
+  html[data-theme="light"] .dest-log.all .dl-title { color: #107C40; }
+  html[data-theme="light"] .dest-log li.live .dl-ck::after { border-color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .dl-cur { animation: none; } }
+</style>
 </head>
 <body>
 <!-- Opening loader v4 (see "OPENING LOADER" CSS). Removed from the DOM when it finishes. -->
@@ -2555,10 +2583,20 @@
       <div class="dp-body">
       <div class="contact">
         <div>
-          <span class="eyebrow">04 / Contact</span>
+          <span class="eyebrow">04 / Destination: production</span>
           <h2>Hiring for a DevOps or <span class="red">SRE role?</span></h2>
           <p class="sub">Based in Rajapalayam, Tamil Nadu, India. Open to full-time DevOps / SRE roles. Email is the fastest way to reach me.</p>
           <a href="mailto:imnishanth23@gmail.com" class="btn btn-red">Say hello <svg><use href="#arrow"/></svg></a>
+          <div class="dest-log" aria-label="Rollout summary">
+            <div class="dl-head"><span class="dl-dot"></span><span class="dl-title">rolling out…</span><span class="dl-count">0/4 live</span></div>
+            <ul>
+              <li data-k="experience"><span class="dl-ck"></span>experience <span class="dl-host">node/prod-01</span></li>
+              <li data-k="projects"><span class="dl-ck"></span>projects <span class="dl-host">node/prod-02</span></li>
+              <li data-k="about"><span class="dl-ck"></span>about <span class="dl-host">node/prod-03</span></li>
+              <li data-k="contact"><span class="dl-ck"></span>contact <span class="dl-host">edge/lb-01 :443</span></li>
+            </ul>
+            <a class="dl-next" href="mailto:imnishanth23@gmail.com">$ next release: <b>your team</b> <span class="dl-cur">_</span></a>
+          </div>
         </div>
         <div class="contact-links">
           <a href="mailto:imnishanth23@gmail.com"><span class="k">Email</span><span class="v">imnishanth23@gmail.com</span><span class="go">→</span></a>
@@ -3163,7 +3201,8 @@
       var nodes = [], sections = [], workers = [], podSlots = [];
       var slabGeos = {}, inlayCanvases = [];
       function inlayDraw(n) {
-        var cv = n.inC, x = cv.getContext('2d'), S = cv.width, lt = isLight(), R = n.r - 0.05;
+        // node tops are graphite in both themes (dark nodes read clearly on the light page too)
+        var cv = n.inC, x = cv.getContext('2d'), S = cv.width, lt = false, R = n.r - 0.05;
         x.clearRect(0, 0, S, S);
         var g = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
         g.addColorStop(0, lt ? '#f7f8fa' : '#17181d'); g.addColorStop(1, lt ? '#e3e6ec' : '#0b0b0d');
@@ -3482,15 +3521,16 @@
         drawGrid(); gridTex.needsUpdate = true;
         floorMat.metalness = light ? 0.1 : 0.5;
         floorMat.roughness = light ? 0.7 : 0.55;
-        slabMat.color.setHex(light ? 0xe9ecf1 : 0x101115);
-        slabMat.metalness = light ? 0.55 : 0.85;
-        slabMat.roughness = light ? 0.28 : 0.32;
-        podMat.color.setHex(light ? 0xfafbfc : 0x1d1e24);
-        podMat.metalness = light ? 0.35 : 0.7;
-        tierMat.color.setHex(light ? 0xd7dbe2 : 0x15161b);
-        helmSilver.color.setHex(light ? 0x8e95a2 : 0xc9ced8);
-        linkBaseMat.color.setHex(light ? 0xa9afba : 0x3a3d46);
-        edgeTopMat.color.setRGB(light ? 0.62 : 0.55, light ? 0.65 : 0.58, light ? 0.7 : 0.64);
+        // light theme: graphite nodes with silver edges on the light page (white-on-white washed out)
+        slabMat.color.setHex(light ? 0x1f2128 : 0x101115);
+        slabMat.metalness = light ? 0.8 : 0.85;
+        slabMat.roughness = light ? 0.3 : 0.32;
+        podMat.color.setHex(light ? 0x2b2d35 : 0x1d1e24);
+        podMat.metalness = light ? 0.65 : 0.7;
+        tierMat.color.setHex(light ? 0x24262d : 0x15161b);
+        helmSilver.color.setHex(light ? 0x5b6270 : 0xc9ced8);
+        linkBaseMat.color.setHex(light ? 0x6f7582 : 0x3a3d46);
+        edgeTopMat.color.setRGB(light ? 0.8 : 0.55, light ? 0.83 : 0.58, light ? 0.88 : 0.64);
         ambient.color.setHex(light ? 0xffffff : 0x50505a);
         ambient.intensity = light ? 0.4 : 0.12;
         rim.intensity = light ? 0.8 : 3.0;
@@ -3675,7 +3715,7 @@
           camera.lookAt(tmpC);
           var dist = camera.position.distanceTo(tmpC);
           scene.fog.near = Math.max(1, dist - 1.0);
-          scene.fog.far = dist + (isLightNow ? (composer ? 26 : 13) : (composer ? 7 : 8));
+          scene.fog.far = dist + (isLightNow ? (composer ? 40 : 24) : (composer ? 7 : 8));
 
 
           // ---- scheduled life: pod scale up/down events + rolling-deploy waves
@@ -4449,6 +4489,27 @@
     if (window.initLive) initLive(document.getElementById('live-github'));
     if (window.initStatusPill) initStatusPill(document.getElementById('status-pill'));
   });
+</script>
+<script>
+
+(function () {
+  var log = document.querySelector('.dest-log'); if (!log) return;
+  var items = [].slice.call(log.querySelectorAll('li')), count = log.querySelector('.dl-count'), title = log.querySelector('.dl-title');
+  function update() {
+    var n = 0;
+    items.forEach(function (li) {
+      var sec = document.getElementById(li.getAttribute('data-k'));
+      // live once that section's deploy has finished (or right away when the deploy animation is off)
+      var live = !!sec && (sec.classList.contains('dp-done') || !document.documentElement.classList.contains('dp-on'));
+      li.classList.toggle('live', live); if (live) n++;
+    });
+    count.textContent = n + '/' + items.length + ' live';
+    log.classList.toggle('all', n === items.length);
+    title.textContent = n === items.length ? 'rollout complete' : 'rolling out…';
+  }
+  new MutationObserver(update).observe(document.querySelector('main'), { attributes: true, subtree: true, attributeFilter: ['class'] });
+  update();
+})();
 </script>
 </body>
 </html>
