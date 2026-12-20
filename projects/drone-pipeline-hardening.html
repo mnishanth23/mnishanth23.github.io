@@ -82,7 +82,7 @@
     <header class="proj-hero">
       <p class="eyebrow">CI/CD · Work project</p>
       <h1 style="view-transition-name: proj-title-drone-pipeline-hardening">Drone CI pipeline hardening</h1>
-      <p class="proj-summary">I migrated our CI/CD from Jenkins to Drone CI and now maintain the Drone pipelines that build, scan and ship our services: images built with Kaniko, pushed to Harbor, scanned with Trivy, and deployed over SSH through a jump host with tag-based rollback. A review of the backend service pipelines then closed the gaps that let problems slip through. The result is consistently reliable, minimal-failure production deployments.</p>
+      <p class="proj-summary">I migrated our CI/CD from Jenkins to Drone CI and now maintain the Drone pipelines that build, scan and ship our services: images built with Kaniko, pushed to Harbor, scanned with Trivy, and deployed over SSH through a jump host with tag-based rollback. A review of the backend service pipelines then closed the gaps that let problems slip through. The result is a minimum-failure production deployment record.</p>
 
       <!-- Hero banner: SAME markup as the card media so it morphs (proj-<slug>) -->
       <div class="card-media proj-banner bn-banner" style="view-transition-name: proj-drone-pipeline-hardening" aria-hidden="true">
@@ -363,7 +363,7 @@
       <p class="eyebrow">04</p>
       <h2 class="h2" id="results-h" style="margin-bottom:24px">Results</h2>
       <ul class="results" role="list">
-        <li><span><strong>Consistently reliable, minimal-failure production deployments</strong> after closing the pipeline review gaps.</span></li>
+        <li><span><strong>A minimum-failure production deployment record</strong> after closing the pipeline review gaps.</span></li>
         <li><span><strong>Easier pipelines to maintain</strong>: pipeline-as-code in Drone instead of Jenkins jobs.</span></li>
         <li><span><strong>Rollback without a rebuild</strong>: re-deploy the previous image tag from Harbor.</span></li>
       </ul>
@@ -378,7 +378,7 @@
           <li>Deploy by image <strong>digest</strong> as well as tag, so a re-pushed tag can never change what runs.</li>
           <li>Sign images in CI and verify the signature before deploy.</li>
           <li>Wire the post-deploy health check to an automatic rollback to the previous tag.</li>
-          <li>Track deployment frequency, change failure rate and time to restore, so &ldquo;minimal-failure&rdquo; is a number on a dashboard.</li>
+          <li>Track deployment frequency, change failure rate and time to restore, so &ldquo;minimum-failure&rdquo; is a number on a dashboard.</li>
         </ul>
       </div>
     </section>

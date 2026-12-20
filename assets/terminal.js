@@ -25,7 +25,11 @@
     ['Observability', 'Prometheus, Grafana, ELK, OpenTelemetry, Uptime Kuma, DCGM exporter'],
     ['Databases', 'PostgreSQL, MariaDB, MongoDB, Redis, ClickHouse'],
     ['AI infra', 'vLLM, NVIDIA A100'],
-    ['Scripting', 'Python, Bash, Linux']
+    ['Networking', 'HAProxy, Nginx, TCP/IP, DNS, VPN, SSL/TLS'],
+    ['Security', 'HashiCorp Vault, SOC 2 (Sprinto)'],
+    ['Scripting', 'Python, Bash, SQL, Linux'],
+    ['AI-assisted', 'Claude, ChatGPT, Codex, Copilot'],
+    ['Collab', 'Git, GitHub, Bitbucket, Jira']
   ];
   var PROJECTS = [
     ['blue-green-aks', 'In-progress', 'personal'],
