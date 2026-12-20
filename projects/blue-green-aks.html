@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../blog/assets/style.css">
 <link rel="stylesheet" href="../blog/assets/site.css">
 <link rel="stylesheet" href="assets/projects.css">
-<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <!-- html.js gates the hidden state of scroll-reveal elements (no-JS shows everything).
      html.vt-nav = this page was entered via a view transition, so skip the fallback fade. -->
 <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt-nav')});</script>

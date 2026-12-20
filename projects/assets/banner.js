@@ -345,7 +345,7 @@
     function crisis(c, on) {
       c.cls('vol', 'bn-bad', on); var b = c.q('volbar'); if (b) b.classList.toggle('bn-good', !on);
       c.txt('ret', 'retention.time = ' + (on ? '1y' : '90d'));
-      c.txt('volnote', on ? 'disk filling · 1 year of metrics' : '~108 GB freed · 90 days kept');
+      c.txt('volnote', on ? 'disk filling · 1 year of metrics' : '~113 GB freed · 90 days kept');
     }
     function reset(c) {
       hb = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; beats(c);

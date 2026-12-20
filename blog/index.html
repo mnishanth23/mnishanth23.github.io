@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <!-- html.js gates the hidden state of scroll-reveal elements (no-JS shows everything).
      html.vt-nav = this page was entered via a view transition, so skip the fallback fade. -->
-<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt-nav')});</script>
 </head>
 <body>
@@ -107,7 +107,7 @@
   <a class="card-link" href="../blog/prometheus-retention-108gb.html">
     <div class="card-body">
       <p class="post-meta"><time datetime="2026-09-10">10 Sep 2026</time><span class="sep" aria-hidden="true"></span><span>5 min read</span></p>
-      <h2 class="card-title" style="view-transition-name: post-prometheus-retention-108gb">How Prometheus retention ate 108 GB, and the one-line fix</h2>
+      <h2 class="card-title" style="view-transition-name: post-prometheus-retention-108gb">How Prometheus retention ate 113 GB, and the one-line fix</h2>
       <p class="card-text">A disk-space crisis on a backend server traced back to a year of Prometheus retention. Dropping it to 90 days took the volume from 127 GB to 14 GB.</p>
       <ul class="tags" role="list"><li>Observability</li><li>Prometheus</li></ul>
       <span class="card-cta">Read post <span class="arr" aria-hidden="true">→</span></span>

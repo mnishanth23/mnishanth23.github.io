@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <!-- html.js gates the hidden state of scroll-reveal elements (no-JS shows everything).
      html.vt-nav = this page was entered via a view transition, so skip the fallback fade. -->
-<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt-nav')});</script>
 <meta property="article:published_time" content="2026-08-18">
 <meta property="article:author" content="Nishanth M">
@@ -266,7 +266,7 @@ ssh -J deploy@jump.example.internal deploy@app.example.internal \
     <!-- BLOCK 7 · PREV / NEXT (chronological; omit a side if none) -->
     <nav class="pager" aria-label="More posts">
       <span></span>
-      <a class="next" href="prometheus-retention-108gb.html"><span class="k">Newer post <span class="arr" aria-hidden="true">→</span></span><span class="t">How Prometheus retention ate 108 GB, and the one-line fix</span></a>
+      <a class="next" href="prometheus-retention-108gb.html"><span class="k">Newer post <span class="arr" aria-hidden="true">→</span></span><span class="t">How Prometheus retention ate 113 GB, and the one-line fix</span></a>
     </nav>
 
     <!-- BLOCK 8 · CTA -->

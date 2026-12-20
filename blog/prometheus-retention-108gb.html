@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>How Prometheus retention ate 108 GB, and the one-line fix — Nishanth M</title>
+<title>How Prometheus retention ate 113 GB, and the one-line fix — Nishanth M</title>
 <meta name="description" content="A disk-space crisis on a backend server traced back to a year of Prometheus retention. Dropping it to 90 days took the volume from 127 GB to 14 GB. How TSDB retention works and how to size it.">
 <meta name="author" content="Nishanth M">
 <meta name="theme-color" content="#000000">
@@ -11,7 +11,7 @@
 <!-- Open Graph (absolute URLs: update SITE if you deploy elsewhere — see README) -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nishanth M — DevOps / SRE">
-<meta property="og:title" content="How Prometheus retention ate 108 GB, and the one-line fix — Nishanth M">
+<meta property="og:title" content="How Prometheus retention ate 113 GB, and the one-line fix — Nishanth M">
 <meta property="og:description" content="A disk-space crisis on a backend server traced back to a year of Prometheus retention. Dropping it to 90 days took the volume from 127 GB to 14 GB. How TSDB retention works and how to size it.">
 <meta property="og:url" content="https://mnishanth23.github.io/blog/prometheus-retention-108gb.html">
 <link rel="canonical" href="https://mnishanth23.github.io/blog/prometheus-retention-108gb.html">
@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <!-- html.js gates the hidden state of scroll-reveal elements (no-JS shows everything).
      html.vt-nav = this page was entered via a view transition, so skip the fallback fade. -->
-<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt-nav')});</script>
 <meta property="article:published_time" content="2026-09-10">
 <meta property="article:author" content="Nishanth M">
@@ -87,7 +87,7 @@
     <!-- BLOCK 2 · POST HEADER: tags eyebrow, title (view transition), meta, byline -->
     <header class="post-head">
       <p class="eyebrow">Observability · Prometheus</p>
-      <h1 style="view-transition-name: post-prometheus-retention-108gb">How Prometheus retention ate 108 GB, and the one-line fix</h1>
+      <h1 style="view-transition-name: post-prometheus-retention-108gb">How Prometheus retention ate 113 GB, and the one-line fix</h1>
       <p class="post-meta"><time datetime="2026-09-10">10 Sep 2026</time><span class="sep" aria-hidden="true"></span><span>5 min read</span></p>
       <p class="byline"><img src="../logo.png" alt="" width="36" height="36" loading="lazy"><span>By <strong>Nishanth M</strong> · DevOps Engineer | SRE</span></p>
     </header>
@@ -96,14 +96,13 @@
       <!-- BLOCK 3 · BODY (.prose[data-article] drives the progress bar) -->
       <div class="prose" data-article>
 
-        <p class="lead">A disk-space crisis on one of our backend servers didn&rsquo;t come from logs, uploads or a runaway database. It came from monitoring: Prometheus was keeping a full year of metrics. Cutting retention to 90 days freed about 108&nbsp;GB.</p>
+        <p class="lead">A disk-space crisis on one of our backend servers didn&rsquo;t come from logs, uploads or a runaway database. It came from monitoring: Prometheus was keeping a full year of metrics. Cutting retention to 90 days freed about 113&nbsp;GB.</p>
         <p>The fix was one flag. Understanding <em>why</em> it was the right flag, and how to stop it from happening again, took a bit longer. This post covers both.</p>
 
         <h2 id="setup">The server and the symptom</h2>
         <p>I administer the backend server for our AI-SaaS product. It runs a fairly typical mix in Docker: Prometheus and cAdvisor for metrics, MongoDB (both 4 and 8), MariaDB, Redis and the PHP application. On a box like that, free disk is shared infrastructure. When it runs low, every service on it is at risk, not just the one that&rsquo;s growing.</p>
         <!-- REVIEW: confirm all of these services share the volume that filled up, and how the low-disk condition was first noticed -->
         <p>When I went looking for what was using the space, the biggest consumer was the Prometheus data volume at <strong>127&nbsp;GB</strong>. Retention was set to one year.</p>
-        <!-- REVIEW: 127 GB → 14 GB is a 113 GB difference, while the resume says "about 108 GB" freed; confirm which figures to show (e.g. measured at different times, or whole disk vs. volume) -->
 
         <h2 id="how-retention-works">How Prometheus decides what to keep</h2>
         <p>Prometheus stores samples in its local TSDB. Incoming data is held in memory, protected by a write-ahead log (WAL), and written out as two-hour blocks. In the background, those blocks are compacted into larger ones covering up to 10% of the retention time, or 31 days, whichever is smaller.<sup><a href="#ref-1" aria-label="Reference 1">[1]</a></sup></p>
@@ -136,7 +135,7 @@
       - <span class="s">prometheus-data:/prometheus</span></code></pre>
         </figure>
         <!-- REVIEW: image tag, paths and Compose layout are illustrative; confirm how Prometheus is actually started on the server -->
-        <p>After the restart, Prometheus dropped every block older than 90 days. The volume went from <strong>127&nbsp;GB to 14&nbsp;GB</strong>, freeing about 108&nbsp;GB, and the disk crisis was over.</p>
+        <p>After the restart, Prometheus dropped every block older than 90 days. The volume went from <strong>127&nbsp;GB to 14&nbsp;GB</strong>, freeing about 113&nbsp;GB, and the disk crisis was over.</p>
         <p>Why not just add disk? Because the growth would have come back. With a year of retention, the volume only stops growing once the oldest block expires, and then it tracks whatever the ingestion rate does. A bigger disk buys time; a retention number you&rsquo;ve thought about fixes the cause.</p>
         <p>Checking the result doesn&rsquo;t take long. The size of the data directory is the obvious check. Inside Prometheus, the <em>TSDB Status</em> page in the web UI shows head-block statistics, and a range query against any long-lived series should now start about 90 days back. Remember the two-hour cleanup window: if nothing shrinks right after the restart, wait before assuming the flag didn&rsquo;t take.</p>
 
@@ -186,7 +185,7 @@ predict_linear(<span class="k">node_filesystem_avail_bytes</span>{mountpoint=<sp
           <li><strong>Monitor the monitoring.</strong> Prometheus exports its own storage metrics; graph them next to free disk.</li>
           <li><strong>Keep long-term history somewhere built for it</strong>, at lower resolution, instead of keeping every raw sample locally.</li>
         </ol>
-        <p>Google&rsquo;s SRE book makes the point that monitoring should stay simple, with data that is actually used.<sup><a href="#ref-10" aria-label="Reference 10">[10]</a></sup> A year of raw samples that nobody queried was the opposite of that, and it cost about 108&nbsp;GB of disk on a shared server.</p>
+        <p>Google&rsquo;s SRE book makes the point that monitoring should stay simple, with data that is actually used.<sup><a href="#ref-10" aria-label="Reference 10">[10]</a></sup> A year of raw samples that nobody queried was the opposite of that, and it cost about 113&nbsp;GB of disk on a shared server.</p>
 
         <!-- BLOCK 4 · REFERENCES (numbered; only verified URLs) -->
         <h2 id="references">References</h2>

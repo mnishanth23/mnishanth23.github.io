@@ -1784,7 +1784,7 @@
     // theme: saved choice, else the visitor's system setting (dark by default)
     try {
       var saved = localStorage.getItem('theme');
-      var light = saved ? saved === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+      var light = saved === 'light';   // dark by default; light only when the visitor chose it with the switch
       d.setAttribute('data-theme', light ? 'light' : 'dark');
     } catch (e) { d.setAttribute('data-theme', 'dark'); }
     if ('IntersectionObserver' in window && window.requestAnimationFrame && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -2287,7 +2287,7 @@
           <div class="label">Production deployment failures</div>
         </div>
         <div class="stat">
-          <div class="num">~108 GB</div>
+          <div class="num">~113 GB</div>
           <div class="label">Freed by fixing Prometheus retention</div>
         </div>
         <div class="stat">
@@ -2434,7 +2434,7 @@
         <a class="project-card" href="projects/observability-capacity.html">
           <div class="project-top"><span class="project-num">P—04</span><span class="project-kind">Work · plus public repo</span></div>
           <h3>Observability and capacity</h3>
-          <p>Cut Prometheus retention from 1 year to 90 days to end a disk-space crisis, freeing about 108 GB (127 GB → 14 GB). Upgraded dev Elasticsearch and Kibana from 7.11.2 to 7.17.28; 8.x is next. Plus the ELK Log Simulator: Fluent Bit parsing into Elasticsearch to test ingestion without live data.</p>
+          <p>Cut Prometheus retention from 1 year to 90 days to end a disk-space crisis, freeing about 113 GB (127 GB → 14 GB). Upgraded dev Elasticsearch and Kibana from 7.11.2 to 7.17.28; 8.x is next. Plus the ELK Log Simulator: Fluent Bit parsing into Elasticsearch to test ingestion without live data.</p>
           <div class="sim sim-obs" data-sim="retention" role="img" aria-label="Simulated demo: Prometheus volume shrinking from 127 GB to 14 GB after retention 1 year to 90 days, and an uptime heartbeat">
             <div class="obs-row"><span class="gd-k">TSDB</span><span class="obs-vol"><i data-bar="vol"></i></span><span class="gd-v" data-v="vol">127 GB</span></div>
             <div class="sim-meta"><span data-v="ret">retention 1y</span><span data-v="freed">&nbsp;</span></div>
@@ -2488,7 +2488,7 @@
         </a>
         <a class="project-card post-card" href="blog/prometheus-retention-108gb.html">
           <div class="project-top"><span class="project-num">10 Sep 2026</span><span class="project-kind">5 min read</span></div>
-          <h3>How Prometheus retention ate 108 GB, and the one-line fix</h3>
+          <h3>How Prometheus retention ate 113 GB, and the one-line fix</h3>
           <p>A disk-space crisis on a backend server traced back to a year of Prometheus retention. Dropping it to 90 days took the volume from 127 GB to 14 GB.</p>
           <div class="project-tags"><span>Observability</span><span>Prometheus</span></div>
           <span class="link-label">Read post <span class="arr">→</span></span>
@@ -4324,7 +4324,7 @@
           vol.textContent = after ? '14 GB' : '127 GB';
           ret.textContent = after ? 'retention 90d' : 'retention 1y';
           ret.className = after ? 'ok' : 'warn';
-          freed.textContent = after ? '~108 GB freed ✓' : 'disk 94% full';
+          freed.textContent = after ? '~113 GB freed ✓' : 'disk 94% full';
           freed.className = after ? 'ok' : 'warn';
         }
         phase(reduce);

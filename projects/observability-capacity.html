@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Observability and capacity — Nishanth M</title>
-<meta name="description" content="How Nishanth M freed about 108 GB by cutting Prometheus retention from 1 year to 90 days, upgraded Elasticsearch and Kibana 7.11.2 to 7.17.28 (8.x is next), set up Uptime Kuma with Google Chat alerts, and built a public ELK log simulator.">
+<meta name="description" content="How Nishanth M freed about 113 GB by cutting Prometheus retention from 1 year to 90 days, upgraded Elasticsearch and Kibana 7.11.2 to 7.17.28 (8.x is next), set up Uptime Kuma with Google Chat alerts, and built a public ELK log simulator.">
 <meta name="author" content="Nishanth M">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nishanth M — DevOps / SRE">
 <meta property="og:title" content="Observability and capacity — Nishanth M">
-<meta property="og:description" content="How Nishanth M freed about 108 GB by cutting Prometheus retention from 1 year to 90 days, upgraded Elasticsearch and Kibana 7.11.2 to 7.17.28 (8.x is next), set up Uptime Kuma with Google Chat alerts, and built a public ELK log simulator.">
+<meta property="og:description" content="How Nishanth M freed about 113 GB by cutting Prometheus retention from 1 year to 90 days, upgraded Elasticsearch and Kibana 7.11.2 to 7.17.28 (8.x is next), set up Uptime Kuma with Google Chat alerts, and built a public ELK log simulator.">
 <meta property="og:url" content="https://mnishanth23.github.io/projects/observability-capacity.html">
 <link rel="canonical" href="https://mnishanth23.github.io/projects/observability-capacity.html">
 <meta property="og:image" content="https://mnishanth23.github.io/og.png">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../blog/assets/style.css">
 <link rel="stylesheet" href="../blog/assets/site.css">
 <link rel="stylesheet" href="assets/projects.css">
-<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <!-- html.js gates the hidden state of scroll-reveal elements (no-JS shows everything).
      html.vt-nav = this page was entered via a view transition, so skip the fallback fade. -->
 <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt-nav')});</script>
@@ -82,7 +82,7 @@
     <header class="proj-hero">
       <p class="eyebrow">Observability · Work project</p>
       <h1 style="view-transition-name: proj-title-observability-capacity">Observability and capacity</h1>
-      <p class="proj-summary">I administer the backend server behind our AI-SaaS product: Prometheus, MongoDB 4 and 8, MariaDB, Redis, PHP and cAdvisor, all in Docker. When it hit a disk-space crisis, the biggest consumer was a year of Prometheus metrics. Cutting retention to 90 days freed about 108 GB, taking the volume from 127 GB to 14 GB. I also upgraded the dev Elasticsearch and Kibana from 7.11.2 to 7.17.28, the required step before 8.x (that&rsquo;s next), set up Uptime Kuma with Google Chat alert templates for our microservices, and built a public ELK log simulator.</p>
+      <p class="proj-summary">I administer the backend server behind our AI-SaaS product: Prometheus, MongoDB 4 and 8, MariaDB, Redis, PHP and cAdvisor, all in Docker. When it hit a disk-space crisis, the biggest consumer was a year of Prometheus metrics. Cutting retention to 90 days freed about 113 GB, taking the volume from 127 GB to 14 GB. I also upgraded the dev Elasticsearch and Kibana from 7.11.2 to 7.17.28, the required step before 8.x (that&rsquo;s next), set up Uptime Kuma with Google Chat alert templates for our microservices, and built a public ELK log simulator.</p>
 
       <!-- Hero banner: SAME markup as the card media so it morphs (proj-<slug>) -->
       <div class="card-media proj-banner bn-banner" style="view-transition-name: proj-observability-capacity" aria-hidden="true">
@@ -166,7 +166,7 @@
       <rect class="d-box d-box--accent" x="40" y="290" width="540" height="110"/>
       <text class="d-tag" x="566" y="312" text-anchor="end">RETENTION 1Y → 90D</text>
       <text class="d-label" x="54" y="368">Prometheus</text>
-      <text class="d-sub" x="54" y="387">TSDB volume 127 GB → 14 GB · ~108 GB freed</text>
+      <text class="d-sub" x="54" y="387">TSDB volume 127 GB → 14 GB · ~113 GB freed</text>
     </g>
     <text class="d-tag" x="650" y="44">UPTIME</text>
     <g>
@@ -234,7 +234,7 @@
       <rect class="d-box d-box--accent" x="24" y="302" width="312" height="96"/>
       <text class="d-tag" x="322" y="324" text-anchor="end">1Y → 90D</text>
       <text class="d-label" x="38" y="366">Prometheus</text>
-      <text class="d-sub" x="38" y="385">127 GB → 14 GB · ~108 GB freed</text>
+      <text class="d-sub" x="38" y="385">127 GB → 14 GB · ~113 GB freed</text>
     </g>
     <g>
       <rect class="d-box" x="20" y="444" width="320" height="76"/>
@@ -289,7 +289,7 @@
       <div class="prose">
         <h2 id="did-h" style="margin-top:.4em">What I did</h2>
         <ol>
-          <li><strong>Cut Prometheus retention from 1 year to 90 days</strong>, which freed about 108 GB: the volume went from 127 GB to 14 GB.</li>
+          <li><strong>Cut Prometheus retention from 1 year to 90 days</strong>, which freed about 113 GB: the volume went from 127 GB to 14 GB.</li>
           <li><strong>Upgraded dev Elasticsearch and Kibana from 7.11.2 to 7.17.28</strong>, the required step before 8.x. The 8.x upgrade is next.</li>
           <li><strong>Set up Uptime Kuma for our microservices</strong>, with Google Chat alert templates.</li>
           <li><strong>Built the ELK Log Simulator</strong>, a public repo that generates logs, parses them with Fluent Bit and ships them to Elasticsearch.</li>
@@ -346,8 +346,7 @@
     <section class="detail-section" aria-labelledby="results-h">
       <p class="eyebrow">04</p>
       <h2 class="h2" id="results-h" style="margin-bottom:24px">Results</h2>
-      <!-- Before/after bar (CSS in blog/assets/style.css section 19b). Widths are to scale: 14 / 127 ≈ 11%.
-           REVIEW: 127 GB − 14 GB = 113 GB, while the resume says "about 108 GB freed"; both figures are shown as given — confirm which is exact -->
+      <!-- Before/after bar (CSS in blog/assets/style.css section 19b). Widths are to scale: 14 / 127 ≈ 11%. -->
       <figure class="ba" aria-labelledby="ba-cap">
         <div class="ba-row">
           <span class="ba-k">Before · 1-year retention</span>
@@ -359,10 +358,10 @@
           <span class="ba-track"><span class="ba-bar ba-bar--after" style="--w:11.02%"></span></span>
           <span class="ba-v">14 GB</span>
         </div>
-        <figcaption id="ba-cap"><span class="ba-big">~108 GB</span> freed on the Prometheus volume</figcaption>
+        <figcaption id="ba-cap"><span class="ba-big">~113 GB</span> freed on the Prometheus volume</figcaption>
       </figure>
       <ul class="results" role="list">
-        <li><span><strong>About 108 GB freed</strong>: the Prometheus volume went from 127 GB to 14 GB after cutting retention from 1 year to 90 days.</span></li>
+        <li><span><strong>About 113 GB freed</strong>: the Prometheus volume went from 127 GB to 14 GB after cutting retention from 1 year to 90 days.</span></li>
         <li><span><strong>Dev Elasticsearch and Kibana on 7.17.28</strong>, upgraded from 7.11.2. 8.x is next.</span></li>
         <li><span><strong>Uptime Kuma monitoring for microservices</strong>, with Google Chat alert templates.</span></li>
         <li><span><strong>A public ELK Log Simulator</strong> with Fluent Bit parsing and Elasticsearch.</span></li>
@@ -388,7 +387,7 @@
       <h2 class="eyebrow" id="links-h">Links</h2>
       <ul class="link-block" role="list">
         <li><span class="k">Repository</span><a href="https://github.com/mnishanth23/elk-log-simulator" rel="noopener">ELK Log Simulator on GitHub ↗</a></li>
-        <li><span class="k">Write-up</span><a href="../blog/prometheus-retention-108gb.html">How Prometheus retention ate 108 GB, and the one-line fix</a></li>
+        <li><span class="k">Write-up</span><a href="../blog/prometheus-retention-108gb.html">How Prometheus retention ate 113 GB, and the one-line fix</a></li>
         <li><span class="k">Write-up</span><a href="../blog/elasticsearch-7-11-to-7-17-upgrade.html">Elasticsearch 7.11.2 → 7.17.28: the required stop before 8.x</a></li>
         <li><span class="k">Related</span><a href="gpu-llm-ocr-serving.html">GPU LLM/OCR serving with vLLM on A100</a></li>
       </ul>

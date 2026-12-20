@@ -39,11 +39,11 @@
     ['Environment provisioning', '2 days → 7–8 hours'],
     ['Database provisioning', 'under 5 minutes'],
     ['Production incidents', '1–2/month as primary responder'],
-    ['Prometheus retention fix', 'freed ~108 GB']
+    ['Prometheus retention fix', 'freed ~113 GB']
   ];
   var POSTS = [
     ['blog/elasticsearch-7-11-to-7-17-upgrade.html', 'Elasticsearch 7.11.2 → 7.17.28: the required stop before 8.x'],
-    ['blog/prometheus-retention-108gb.html', 'How Prometheus retention ate 108 GB, and the one-line fix'],
+    ['blog/prometheus-retention-108gb.html', 'How Prometheus retention ate 113 GB, and the one-line fix'],
     ['blog/jenkins-to-drone-migration.html', 'Moving from Jenkins to Drone CI: what changed, and what I’d do again']
   ];
   var HELP = [
