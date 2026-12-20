@@ -15,8 +15,8 @@
   var EXPERIENCE = [
     ['Jan 2026 – Present', 'Associate DevOps Engineer', true],
     ['Jun – Dec 2025', 'Junior DevOps Engineer'],
-    ['Jan – May 2025', 'SRE Trainee'],
-    ['Jul – Dec 2024', 'SRE Intern']
+    ['Jan – May 2025', 'Site Reliability Engineer'],
+    ['Jul – Dec 2024', 'Site Reliability Engineer']
   ];
   var SKILLS = [
     ['CI/CD', 'Drone CI, Jenkins, Kaniko, Harbor, Trivy, Git'],

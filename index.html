@@ -1506,14 +1506,21 @@
   html[data-theme="light"] .reg-list li.pending span:last-child { color: #9D5D00; }
   html[data-theme="light"] .gd-note { color: #676C79; opacity: 1; }
 
-  /* messaging flow: every node the same size (queue bars sit inside the broker's box) */
+  /* messaging flow: each node fits its label and the links take up the slack, so names
+     never clip in narrow cards (phones, 3-column tablets); queue bars sit inside the broker's box */
   .mq-node, .mq-node.broker {
-    flex: 1 1 0; min-width: 0; height: 32px; padding: 0 4px;
+    flex: 0 0 auto; height: 32px; padding: 0 7px;
     display: flex; align-items: center; justify-content: center; text-align: center;
   }
   .mq-node.broker { padding-bottom: 6px; }
   .mq-q { bottom: 4px; height: 4px; }
-  .mq-link { flex: 0 0 14px; min-width: 14px; }
+  .mq-link { flex: 1 1 14px; min-width: 6px; }
+  /* too narrow for one row (small phones, 3-column tablets): two rows, ActiveMQ → NiFi / Postgres → Superset */
+  .sim-mq { container-type: inline-size; }
+  @container (max-width: 262px) {
+    .mq-flow { display: grid; grid-template-columns: auto 1fr auto; row-gap: 10px; }
+    .mq-flow > .mq-link:nth-child(4) { display: none; }
+  }
 
   /* Light theme: deploy bar (the plain light .dp-node rule was overriding the lit state) */
   html[data-theme="light"] .dp-node { border-color: rgba(15, 18, 30, 0.35); }
@@ -2353,7 +2360,7 @@
           </div>
           <div class="role-block">
             <div class="role-top">
-              <div class="role-title">Site Reliability Engineer (Trainee)</div>
+              <div class="role-title">Site Reliability Engineer</div>
               <div class="role-when">Jan 2025 — May 2025</div>
             </div>
             <ul class="role-bullets">
@@ -2364,7 +2371,7 @@
           </div>
           <div class="role-block">
             <div class="role-top">
-              <div class="role-title">Site Reliability Engineer (Intern)</div>
+              <div class="role-title">Site Reliability Engineer</div>
               <div class="role-when">Jul 2024 — Dec 2024</div>
             </div>
             <ul class="role-bullets">
