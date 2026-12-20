@@ -2515,21 +2515,19 @@
           <div class="about-copy panel">
             <p class="lead">I like infrastructure that nobody has to think about — deployments that just work, and incidents that get shorter every quarter instead of longer.</p>
             <p>I'm a DevOps/SRE engineer with 2+ years at SMI Tech Group, promoted three times from Intern to Associate DevOps Engineer. I run containerised platforms across develop, stage, UAT and Production environments. My work covers CI/CD, observability, databases and messaging infrastructure, and more recently GPU-based LLM/OCR inference serving. I'm hands-on in production support: incident response, root-cause analysis and making sure the same failure doesn't happen twice.</p>
-            <!-- TODO: confirm education details (left blank in the latest resume) -->
             <p class="edu">
               <strong>B.E. Computer Science and Engineering</strong>
-              Loyola Institute of Technology and Science, Thovalai (2019–2023) · English (professional), Tamil (native)
+              Loyola Institute of Technology and Science, Thovalai (2019–2023) · CGPA 7.8 / 10 · English (professional), Tamil (native)
             </p>
           </div>
-          <!-- TODO: confirm certifications, or remove this section -->
           <div class="credentials panel">
-            <div class="card-title">Certifications</div>
+            <div class="card-title">Certifications &amp; training</div>
             <ul>
-              <li><div>Python Training <span>— NSDC, New Delhi</span></div></li>
-              <li><div>Data Science Using Python <span>— Scaler Academy</span></div></li>
+              <li><div>Claude Academy: Claude 101, Claude Platform 101, Claude Code 101, Introduction to Claude Cowork, Introduction to Claude Tag <span>— Anthropic, Dec 2026</span></div></li>
+              <li><div>Python Training <span>— National Skill Development &amp; Certification Authority, New Delhi</span></div></li>
+              <li><div>Data Science Using Python Master Class <span>— Scaler Academy</span></div></li>
               <li><div>Machine Learning Master Class <span>— Pantech e-Learning</span></div></li>
-              <li><div>Ethical Hacking Internship <span>— Kaashiv Infotech</span></div></li>
-              <li><div>E-Commerce Platform Using React <span>— Scaler Academy</span></div></li>
+              <li><div>Ethical Hacking Internship <span>— Kaashiv Infotech, Chennai</span></div></li>
             </ul>
           </div>
         </div>
@@ -2600,7 +2598,6 @@
         </div>
         <div class="contact-links">
           <a href="mailto:imnishanth23@gmail.com"><span class="k">Email</span><span class="v">imnishanth23@gmail.com</span><span class="go">→</span></a>
-          <!-- TODO: confirm LinkedIn URL (left blank in the latest resume) -->
           <a href="https://linkedin.com/in/mnishanth23" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/mnishanth23</span><span class="go">↗</span></a>
           <a href="https://github.com/mnishanth23" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">github.com/mnishanth23</span><span class="go">↗</span></a>
           <a href="https://mnishanth23.github.io/resume.pdf" download><span class="k">Resume</span><span class="v">Download PDF</span><span class="go">↓</span></a>
@@ -2613,7 +2610,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Nishanth M</span>
+    <span>© <span data-year>2026</span> Nishanth M</span>
     <span id="status-pill"></span>
     <span>DevOps Engineer | SRE</span>
   </div>
@@ -4511,5 +4508,6 @@
   update();
 })();
 </script>
+<script>document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>

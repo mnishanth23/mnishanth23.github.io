@@ -42,6 +42,9 @@
     sync(); setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
   });
 
+  // footer year stays current
+  Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) { el.textContent = new Date().getFullYear(); });
+
   /* ---- Background ---- */
   var glow = document.createElement('div'); glow.className = 'bg-glow'; glow.setAttribute('aria-hidden', 'true');
   var cv = document.createElement('canvas'); cv.className = 'bg-net'; cv.setAttribute('aria-hidden', 'true');

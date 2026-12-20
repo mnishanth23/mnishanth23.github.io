@@ -227,7 +227,7 @@
       strip.appendChild(h('span', 'lv-bar ' + (c.ok ? 'is-ok' : 'is-fail'), null, { title: (c.ok ? 'OK' : 'Failed') + ' · ' + new Date(c.t).toLocaleString() }));
     });
     wrap.appendChild(strip);
-    wrap.appendChild(h('p', 'lv-up-foot', [ago(u.latest.t, 'last checked '), h('span', null, ' · every 30 min via GitHub Actions')]));
+    wrap.appendChild(h('p', 'lv-up-foot', [ago(u.latest.t, 'last checked '), h('span', null, ' · scheduled checks via GitHub Actions')]));
     return wrap;
   }
 
@@ -246,7 +246,7 @@
       el.textContent = '';
       el.appendChild(h('a', 'lv-pill is-' + state, [h('span', 'lv-pill-dot', null, { 'aria-hidden': 'true' }), h('span', null, text)], {
         href: WORKFLOW_URL, target: '_blank', rel: 'noopener noreferrer',
-        title: u.n ? 'Uptime ' + u.txt + ' over the last ' + u.n + ' checks' : 'Uptime checks run every 30 minutes'
+        title: u.n ? 'Uptime ' + u.txt + ' over the last ' + u.n + ' checks' : 'Uptime is checked several times a day by a scheduled GitHub Actions job'
       }));
       el.hidden = false;
     }, function () { /* stay hidden */ });
