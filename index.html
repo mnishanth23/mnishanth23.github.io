@@ -1950,9 +1950,15 @@
   html[data-theme="light"] .rb-steps li.run i { border-color: #C8780A; }
   .rb-now { display: none; }
   @media (max-width: 760px) {
-    .rollout-bar { width: auto; left: 65px; right: 65px; transform: none; padding: 10px 12px 8px; }
+    .rollout-bar { width: 172px; padding: 7px 10px 6px; font-size: 0.64rem; }   /* compact and centred */
     .rb-steps span { display: none; }
-    .rb-now { display: block; margin-top: 7px; text-align: center; color: var(--text); font-weight: 600; }
+    .rb-steps i { width: 10px; height: 10px; border-width: 1.5px; }
+    .rb-steps svg { width: 6px; height: 6px; }
+    .rb-track { top: 4px; }
+    .rb-steps li.now i { box-shadow: 0 0 0 3px rgba(255, 59, 60, 0.2); }
+    .rb-steps a { position: relative; }
+    .rb-steps a::after { content: ""; position: absolute; inset: -12px 0 -22px; }   /* keeps each small dot easy to tap */
+    .rb-now { display: block; margin-top: 4px; line-height: 1.2; text-align: center; color: var(--text); font-weight: 600; }
   }
   @media (prefers-reduced-motion: reduce) { .rb-steps li.run i { animation: none; } .rb-fill { transition: none; } }
 </style>
