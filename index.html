@@ -1081,9 +1081,9 @@
     .dp-srv { width: 50px; height: 28px; }
     .dp-log { font-size: 0.7rem; }
     .dp-status { font-size: 0.66rem; }
-    .dp-count, .preview-badge { font-size: 0.64rem; padding: 6px 8px; }
+    .preview-badge { font-size: 0.64rem; padding: 6px 8px; }
     .preview-badge { left: 10px; }
-    .dp-count { right: 10px; }
+    .dp-count { display: none; }   /* the progress bar already shows where you are */
   }
   @media (prefers-reduced-motion: reduce) {
     .dp-srv.up .u + .u .led.green { animation: none; }
@@ -1950,7 +1950,7 @@
   html[data-theme="light"] .rb-steps li.run i { border-color: #C8780A; }
   .rb-now { display: none; }
   @media (max-width: 760px) {
-    .rollout-bar { width: auto; left: 12px; right: 118px; transform: none; padding: 10px 12px 8px; }
+    .rollout-bar { width: auto; left: 65px; right: 65px; transform: none; padding: 10px 12px 8px; }
     .rb-steps span { display: none; }
     .rb-now { display: block; margin-top: 7px; text-align: center; color: var(--text); font-weight: 600; }
   }
